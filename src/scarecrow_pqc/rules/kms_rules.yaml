@@ -1,0 +1,73 @@
+
+- id: R-001
+  title: RSA KMS key vulnerable
+  service: kms
+  field: algorithm
+  match:
+    in:
+      - RSA_2048
+      - RSA_3072
+      - RSA_4096
+  risk_class: vulnerable
+  risk: high
+  recommendation: Migrate to an appropriate post-quantum algorithm.
+  source: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+  claim_source: "https://doi.org/10.6028/NIST.IR.8547"
+
+- id: R-002
+  title: ECC KMS key vulnerable
+  service: kms
+  field: algorithm
+  match:
+    in:
+      - ECC_NIST_P256
+      - ECC_NIST_P384
+      - ECC_NIST_P521
+      - ECC_NIST_EDWARDS25519
+      - ECC_SECG_P256K1
+  risk_class: vulnerable
+  risk: high
+  recommendation: Migrate to an appropriate post-quantum algorithm.
+  source: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+  claim_source: "https://doi.org/10.6028/NIST.IR.8547"
+  notes: "ECC-based signing and key-agreement operations are vulnerable to sufficiently capable quantum computers. Supported operations differ by key specification."
+
+- id: R-003
+  title: Symmetric KMS key resistant
+  service: kms
+  field: algorithm
+  match:
+    equals: SYMMETRIC_DEFAULT
+  risk_class: resistant
+  risk: low
+  recommendation: Retain and review according to cryptographic policy.
+  source: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+  notes: "SM2 is available only in China Regions."
+
+- id: R-004
+  title: ML-DSA KMS key post-quantum capable
+  service: kms
+  field: algorithm
+  match:
+    in:
+      - ML_DSA_44
+      - ML_DSA_65
+      - ML_DSA_87
+  risk_class: pq_capable
+  risk: low
+  recommendation: Continue using approved post-quantum signature algorithms.
+  source: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+
+- id: R-005
+  title: ML-KEM KMS key post-quantum capable
+  service: kms
+  field: algorithm
+  match:
+    in:
+      - ML_KEM_512
+      - ML_KEM_768
+      - ML_KEM_1024
+  risk_class: pq_capable
+  risk: low
+  recommendation: Continue using approved post-quantum key-establishment algorithms.
+  source: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"

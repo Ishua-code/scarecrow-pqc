@@ -1,10 +1,21 @@
-from ..models.asset import CryptoAsset, RiskClass
 
-def classify(asset: CryptoAsset)->RiskClass:
-    if not asset.algorithm_known or not asset.algorithm:
-        return RiskClass.UNKNOWN
-    if asset.algorithm.startswith("RSA_"):
-        return RiskClass.VULNERABLE
-    if asset.algorithm.startswith("SYMMETRIC_DEFAULT"):
-        return RiskClass.RESISTANT
-    return RiskClass.UNKNOWN
+from pathlib import Path
+
+from ..models.asset import CryptoAsset, RiskClass
+from .engine import evaluate
+from .loader import load_rules
+
+
+# Find the YAML file next to this Python file.
+RULES_PATH = Path(__file__).with_name("kms_rules.yaml")
+
+# Load and validate the rules.
+RULES = load_rules(RULES_PATH)
+
+
+def classify(asset: CryptoAsset) -> RiskClass:
+    """Classify an asset using the YAML-driven engine."""
+
+    verdict = evaluate(asset, RULES)
+
+    return verdict.risk_class

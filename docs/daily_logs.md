@@ -1,0 +1,29 @@
+# Daily log
+
+## Day 1: Crypto foundations
+- Learned how TLS works: key exchange, authentication (certificates), bulk encryption.
+- Learned why Shor's algorithm breaks RSA and elliptic curves, while Grover's only weakens symmetric crypto (AES-256 stays resistant).
+- Read real certificates with openssl for google.com, github.com and wikipedia.org. All three use EC P-256 keys with ECDSA signatures, so all are quantum-vulnerable.
+- Key points: the hash in a signature (SHA-256/384) is not the vulnerable part; bigger RSA keys do not fix the problem.
+- Surprised me: (your line)
+- Still unclear: (your line)
+
+## Day 2: Key exchange and rules v1
+- Learned how key exchange works (ECDHE) and why hybrid key exchange with ML-KEM is the practical transition.
+- Mapped where crypto lives in AWS: KMS, ACM, load balancer listener TLS policies, CloudFront.
+- Drafted policy v1 on paper, then corrected it against AWS documentation:
+  - KMS supports ML-DSA (ML_DSA_44/65/87) and ML-KEM (ML_KEM_512/768/1024) key specs.
+  - The symmetric KMS spec is SYMMETRIC_DEFAULT, not "AES_256".
+  - A real hybrid TLS policy exists (ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09). A PQ policy means hybrid is offered, not that every connection uses it.
+- Competitive research: read the EdgePQ README. It covers Terraform, live AWS, CBOM, SARIF and endpoint verification. Its fail-closed behavior and evidence-linked findings overlap with my original plan, so those are not differentiators.
+- Surprised me: (your line)
+- Still unclear: (your line)
+
+## Day 3: Asset model and first rule
+- Created repo scarecrow-pqc (public, MIT), src layout, pyproject.toml, pytest.
+- Built CryptoAsset (frozen dataclass with per-field *_known flags) and RiskClass (VULNERABLE, RESISTANT, PQ_CAPABLE, UNKNOWN).
+- classify() handles RSA_*, SYMMETRIC_DEFAULT, and returns UNKNOWN for everything else.
+- 8 tests passing. Changed the default to RESISTANT on purpose and found my tests did not cover an unseen algorithm name or a missing one; added them.
+- Bug: pip install -e . fails on Microsoft Store Python with "TypeError: environment can only contain strings", even with the newest pip and --no-build-isolation. Workaround: pytest pythonpath = ["src"]. To fix before Day 17 (packaging).
+- Surprised me: (your line)
+- Still unclear: (your line)
