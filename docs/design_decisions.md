@@ -56,3 +56,18 @@ AWS KMS supports this key specification for SIGN_VERIFY operations only. Scarecr
 The classification is based on the broader quantum vulnerability of elliptic-curve cryptography. NIST IR 8547 discusses the vulnerability of elliptic-curve signature algorithms, but does not explicitly name AWS's ECC_SECG_P256K1 key specification. This is an evidence limitation and should not be presented as a specification-specific NIST statement.
 
 Future work: strengthen the evidence mapping with specification-specific documentation.
+
+Your tested format is 1.2, so the major version is 1.
+
+For the first implementation, I recommend accepting major version 1 and rejecting other major versions. Minor versions can add fields, so our loader should ignore fields it doesn't need rather than reject every additional field.
+
+
+
+### D9: Terraform Plan JSON Version Support
+
+- Scarecrow currently supports Terraform Plan JSON major version 1.
+- The loader accepts minor versions within major version 1.
+- Unsupported major versions are rejected.
+- Additional JSON fields are tolerated for forward compatibility.
+- Plan files larger than 10 MB are rejected to limit memory consumption.
+- Invalid or incomplete plans raise PlanError.
