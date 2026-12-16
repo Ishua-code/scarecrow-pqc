@@ -149,7 +149,7 @@ def test_notes_are_preserved():
     )
 
     assert symmetric_rule.notes == (
-        "SM2 is available only in China Regions."
+        "AWS KMS uses SYMMETRIC_DEFAULT for its default symmetric encryption key specification."
     )
 
 def test_match_with_both_equals_and_in_is_rejected(tmp_path):

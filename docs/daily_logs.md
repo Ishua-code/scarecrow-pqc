@@ -25,5 +25,69 @@
 - classify() handles RSA_*, SYMMETRIC_DEFAULT, and returns UNKNOWN for everything else.
 - 8 tests passing. Changed the default to RESISTANT on purpose and found my tests did not cover an unseen algorithm name or a missing one; added them.
 - Bug: pip install -e . fails on Microsoft Store Python with "TypeError: environment can only contain strings", even with the newest pip and --no-build-isolation. Workaround: pytest pythonpath = ["src"]. To fix before Day 17 (packaging).
-- Surprised me: (your line)
-- Still unclear: (your line)
+- Surprised me: Breaking the YAML rule changed the classifier results, proving that classification is genuinely data-driven.
+- Still unclear: How to extend the current KMS-only rules to TLS listener policies without mixing key-exchange and signature risks.
+
+Experiment A — YAML-driven classification
+
+Prediction:
+Changing the RSA rule's risk_class from vulnerable to unknown
+would cause the RSA classification tests to fail.
+
+Actual result:
+3 failed, 29 passed.
+
+Restoration:
+Restored the original YAML file.
+32 classifier tests passed.
+
+Conclusion:
+The YAML rules control classification independently of
+the Python rule evaluation engine.
+
+Experiment B — CryptoAsset immutability
+
+Prediction:
+Removing frozen=True would make the immutability test fail.
+
+Actual result:
+1 failed, 31 passed.
+
+Restoration:
+Restored frozen=True.
+32 classifier tests passed.
+
+Conclusion:
+The test detects accidental removal of dataclass immutability.
+
+Experiment C — Safe YAML loading
+
+Prediction:
+UnsafeLoader would no longer reject the Python-specific YAML tag.
+
+Actual result:
+1 test failed because the expected error-message pattern did not match.
+
+Restoration:
+Restored yaml.safe_load().
+The unsafe YAML rejection test passed.
+
+Conclusion:
+The safe loader is restored and its rejection test passes.
+
+Experiment D — Missing-field validation
+
+Prediction:
+Removing missing-field validation would cause the missing-ID
+test to fail.
+
+Actual result:
+1 failed with KeyError: 'id'.
+
+Restoration:
+Restored loader.py.
+13 loader tests passed.
+
+Conclusion:
+The loader must validate required fields before accessing them.
+This prevents malformed rules from reaching the rule engine.

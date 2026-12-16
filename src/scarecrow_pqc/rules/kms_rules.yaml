@@ -42,7 +42,7 @@
   risk: low
   recommendation: Retain and review according to cryptographic policy.
   source: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
-  notes: "SM2 is available only in China Regions."
+  notes: "AWS KMS uses SYMMETRIC_DEFAULT for its default symmetric encryption key specification."
 
 - id: R-004
   title: ML-DSA KMS key post-quantum capable

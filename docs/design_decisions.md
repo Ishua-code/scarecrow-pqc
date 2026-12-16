@@ -46,3 +46,13 @@ If an asset field is unknown or unreadable, Scarecrow returns UNKNOWN rather tha
 Decision 4: Fail-closed rule loading
 
 If any rule is invalid, the entire YAML file must fail to load. Scarecrow must never silently skip invalid rules.
+
+## D8. ECC_SECG_P256K1 classification (Day 5)
+
+ECC_SECG_P256K1 is classified as VULNERABLE under the ECC-family rule.
+
+AWS KMS supports this key specification for SIGN_VERIFY operations only. Scarecrow therefore records the key usage so reports can show how the vulnerable algorithm is being used.
+
+The classification is based on the broader quantum vulnerability of elliptic-curve cryptography. NIST IR 8547 discusses the vulnerability of elliptic-curve signature algorithms, but does not explicitly name AWS's ECC_SECG_P256K1 key specification. This is an evidence limitation and should not be presented as a specification-specific NIST statement.
+
+Future work: strengthen the evidence mapping with specification-specific documentation.
