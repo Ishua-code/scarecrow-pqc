@@ -1,0 +1,16 @@
+# Terraform Plan JSON Notes
+
+- format_version: 1.2
+- resource_changes: Four planned KMS resources
+- actions for new resource: ["create"]
+- before for new resource: null
+- algorithm field in after: customer_master_key_spec
+- meaning of true in after_unknown: Unknown until apply
+
+## Additional observations
+
+- terraform_version: 1.17.2
+- key_usage field: SIGN_VERIFY or ENCRYPT_DECRYPT
+- default KMS specification: SYMMETRIC_DEFAULT
+- unknown ARN: Cannot determine before apply
+- resource address: aws_kms_key.resource_name

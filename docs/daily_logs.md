@@ -91,3 +91,15 @@ Restored loader.py.
 Conclusion:
 The loader must validate required fields before accessing them.
 This prevents malformed rules from reaching the rule engine.
+
+## Day 7: Plan changes to assets
+
+- Added immutable `Change` model to preserve Terraform before/after states.
+- Implemented `extract_assets()` for supported `aws_kms_key` resources.
+- Preserved unknown values using Terraform's `after_unknown` metadata.
+- Missing algorithm values remain unknown; the collector never invents defaults.
+- Validated Terraform actions and before/after consistency.
+- Data sources are ignored; unsupported managed resource types are recorded as skipped.
+- Added 20 tests covering extraction, validation, replacement, unknown values, and immutability.
+- Verified against the real Terraform plan: 4 KMS resources extracted, 2 resistant and 2 vulnerable.
+- Full test suite: 74 passed.
